@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Countdown al 30 dicembre 2026</title>
+<meta name="claude:search" content="Un countdown fino alla mezzanotte di inizio 30 dicembre, ora italiana, che si rinnova ogni anno. Mostra giorni, ore, minuti e secondi in bianco su sfondo grigio chiaro.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#262624;color:#fff;font-family:Arial,sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.2rem,5vw,2rem);margin:0 16px 32px;text-transform:uppercase}
+#timer{display:flex;gap:4vw}
+#timer b{display:block;font-size:clamp(2.5rem,13vw,6rem);font-variant-numeric:tabular-nums}
+#timer span{font-size:clamp(.8rem,3.5vw,1.1rem)}
+</style>
+</head>
+<body>
+<h1 id="titolo">Countdown compleannivo</h1>
+<div id="timer">
+  <div><b id="g">00</b><span>giorni</span></div>
+  <div><b id="o">00</b><span>ore</span></div>
+  <div><b id="m">00</b><span>minuti</span></div>
+  <div><b id="s">00</b><span>secondi</span></div>
+</div>
+<script>
+// Inizio del 30 dicembre, ora italiana
+const data = anno => new Date(anno + "-12-30T00:00:00+01:00").getTime();
+let anno = 2026;
+const $ = id => document.getElementById(id);
+function aggiorna(){
+  while (data(anno) <= Date.now()) anno++;
+  const t = Math.max(0, Math.ceil((data(anno) - Date.now()) / 1000));
+  const v = {g: Math.floor(t/86400), o: Math.floor(t/3600)%24, m: Math.floor(t/60)%60, s: t%60};
+  for (const k in v) $(k).textContent = String(v[k]).padStart(2,"0");
+}
+aggiorna();
+setInterval(aggiorna, 250);
+</script>
+</body>
+</html>
